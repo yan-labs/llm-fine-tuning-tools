@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM Fine-tuning Tools Compared: Unsloth vs Axolotl vs LitGPT vs DeepSpeed (2026)</title>
+  <meta name="description" content="Compare top LLM fine-tuning tools in 2026: Unsloth (30k stars), Axolotl (10k), LitGPT (8k), DeepSpeed (25k). Complete comparison, use cases, and setup guide.">
+  <meta name="keywords" content="LLM fine-tuning, Unsloth, Axolotl, LitGPT, DeepSpeed, LoRA fine-tuning, QLoRA, AI model training, fine-tuning LLM 2026">
+  <meta property="og:title" content="LLM Fine-tuning Tools Compared: Unsloth vs Axolotl vs LitGPT (2026)">
+  <meta property="og:description" content="80,000+ developers use LLM fine-tuning tools. Compare Unsloth (30k), Axolotl (10k), LitGPT (8k), DeepSpeed (25k).">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://yan-labs.github.io/llm-fine-tuning-tools/">
+  <style>
+    :root {
+      --primary: #8b5cf6;
+      --primary-dark: #7c3aed;
+      --secondary: #06b6d4;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --border: #e2e8f0;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      background: var(--light);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    nav a { color: var(--gray); text-decoration: none; margin-left: 24px; font-size: 0.9rem; transition: color 0.2s; }
+    nav a:hover { color: var(--primary); }
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+      color: white;
+      padding: 80px 0;
+      text-align: center;
+    }
+    .hero h1 { font-size: 2.75rem; font-weight: 800; margin-bottom: 20px; line-height: 1.2; }
+    .hero h1 span { background: linear-gradient(90deg, #c4b5fd, #22d3ee); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { font-size: 1.25rem; color: #c7d2fe; max-width: 700px; margin: 0 auto 32px; }
+    .stars-badge { display: inline-flex; align-items: center; background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 24px; font-weight: 600; }
+    .stars-badge svg { width: 20px; height: 20px; fill: #fbbf24; margin-right: 8px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; margin-top: 48px; }
+    .stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; }
+    .stat-number { font-size: 2rem; font-weight: 700; color: var(--secondary); }
+    .stat-label { color: #c7d2fe; font-size: 0.9rem; }
+    section { padding: 80px 0; }
+    .section-title { font-size: 2.25rem; font-weight: 700; text-align: center; margin-bottom: 16px; }
+    .section-desc { text-align: center; color: var(--gray); max-width: 600px; margin: 0 auto 48px; }
+    .comparison-table { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .comparison-table table { width: 100%; border-collapse: collapse; }
+    .comparison-table th, .comparison-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+    .comparison-table th { background: #f8fafc; font-weight: 600; font-size: 0.9rem; }
+    .comparison-table th:first-child { width: 25%; }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table tr:hover { background: #f8fafc; }
+    .check { color: #10b981; }
+    .cross { color: #ef4444; }
+    .tool-name { font-weight: 600; display: flex; align-items: center; gap: 12px; }
+    .tool-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; color: white; }
+    .unsloth-icon { background: #8b5cf6; }
+    .axolotl-icon { background: #f59e0b; }
+    .litgpt-icon { background: #06b6d4; }
+    .deepspeed-icon { background: #059669; }
+    .trl-icon { background: #dc2626; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .feature-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,0.12); }
+    .feature-icon { width: 48px; height: 48px; border-radius: 12px; background: #f3e8ff; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 1.5rem; }
+    .feature-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .feature-card p { color: var(--gray); }
+    .faq-item { background: white; border-radius: 12px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .faq-question { font-weight: 600; font-size: 1.1rem; margin-bottom: 12px; }
+    .faq-answer { color: var(--gray); }
+    .cta { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); color: white; text-align: center; padding: 80px 0; }
+    .cta h2 { font-size: 2.5rem; margin-bottom: 16px; }
+    .cta p { font-size: 1.25rem; opacity: 0.9; margin-bottom: 32px; }
+    .btn { display: inline-block; padding: 16px 32px; background: white; color: var(--primary); text-decoration: none; border-radius: 12px; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+    footer { background: var(--dark); color: #94a3b8; padding: 40px 0; text-align: center; }
+    footer a { color: white; }
+    @media (max-width: 768px) { .hero h1 { font-size: 2rem; } .hero p { font-size: 1rem; } .stats { grid-template-columns: 1fr; } .comparison-table { overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">🔧 LLM Fine-tuning Guide</div>
+      <nav><a href="#comparison">Comparison</a><a href="#features">Use Cases</a><a href="#faq">FAQ</a></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>LLM Fine-tuning Tools<br><span>Compare & Train</span></h1>
+      <p>80,000+ developers use LLM fine-tuning tools. Compare Unsloth, Axolotl, LitGPT, DeepSpeed, and trl. Start training in 2026.</p>
+      <div class="stars-badge"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span>80,000+ stars across fine-tuning tools</span></div>
+      <div class="stats">
+        <div class="stat"><div class="stat-number">5</div><div class="stat-label">Top Tools Compared</div></div>
+        <div class="stat"><div class="stat-number">80k+</div><div class="stat-label">Total Stars</div></div>
+        <div class="stat"><div class="stat-number">Free</div><div class="stat-label">All Tools Open Source</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison">
+    <div class="container">
+      <h2 class="section-title">Fine-tuning Tools Comparison</h2>
+      <p class="section-desc">Side-by-side comparison of top LLM fine-tuning platforms</p>
+      <div class="comparison-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th><div class="tool-name"><span class="tool-icon unsloth-icon">U</span>Unsloth</div></th>
+              <th><div class="tool-name"><span class="tool-icon axolotl-icon">A</span>Axolotl</div></th>
+              <th><div class="tool-name"><span class="tool-icon litgpt-icon">L</span>LitGPT</div></th>
+              <th><div class="tool-name"><span class="tool-icon deepspeed-icon">D</span>DeepSpeed</div></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Stars</strong></td><td>30,000+ ⭐</td><td>10,000+ ⭐</td><td>8,000+ ⭐</td><td>25,000+ ⭐</td></tr>
+            <tr><td><strong>Type</strong></td><td>Fine-tuning</td><td>Fine-tuning</td><td>Full training</td><td>Optimization</td></tr>
+            <tr><td><strong>LoRA/QLoRA</strong></td><td class="check">✓ Native</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Multi-GPU</strong></td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>4-bit Training</strong></td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Python Support</strong></td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Windows Support</strong></td><td class="check">✓ Yes</td><td class="cross">✗ Linux/WSL</td><td class="cross">✗ Linux/WSL</td><td class="check">✓ Yes</td></tr>
+            <tr><td><strong>Best For</strong></td><td>Fast prototyping</td><td>Full control</td><td>Research</td><td>Enterprise scale</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">Popular Use Cases</h2>
+      <p class="section-desc">What developers build with LLM fine-tuning</p>
+      <div class="features-grid">
+        <div class="feature-card"><div class="feature-icon">🎯</div><h3>Domain Adaptation</h3><p>Fine-tune LLMs on domain-specific data like legal documents, medical texts, or technical manuals for specialized knowledge.</p></div>
+        <div class="feature-card"><div class="feature-icon">💬</div><h3>Instruction Following</h3><p>Improve model's ability to follow instructions, generate responses in specific formats, or adopt particular conversation styles.</p></div>
+        <div class="feature-card"><div class="feature-icon">🛠️</div><h3>Task-Specific Models</h3><p>Create specialized models for code generation, summarization, translation, or other specific tasks with better accuracy.</p></div>
+        <div class="feature-card"><div class="feature-icon">🎭</div><h3>Character/Persona Tuning</h3><p>Train models to adopt specific personalities, writing styles, or character traits for creative applications.</p></div>
+        <div class="feature-card"><div class="feature-icon">📊</div><h3>Cost Reduction</h3><p>Fine-tune smaller models to match larger models' performance, significantly reducing inference costs.</p></div>
+        <div class="feature-card"><div class="feature-icon">🔒</div><h3>Privacy & Security</h3><p>Keep sensitive data in-house by fine-tuning models locally rather than sending data to external APIs.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-desc">Common questions about LLM fine-tuning tools</p>
+      <div class="faq-item">
+        <div class="faq-question">Which tool is easiest to start with?</div>
+        <div class="faq-answer"><strong>Unsloth</strong> is the easiest to start with. It has excellent documentation and works on Windows. You can fine-tune a model in under 30 minutes on a single GPU.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How much GPU memory do I need?</div>
+        <div class="faq-answer">With QLoRA (4-bit quantization), you can fine-tune 7B parameter models on a single 8GB GPU. Full fine-tuning requires 24GB+ for 7B models, or 80GB+ for 70B models.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What's the difference between LoRA and full fine-tuning?</div>
+        <div class="faq-answer">LoRA (Low-Rank Adaptation) adds small trainable matrices to existing weights, keeping the original model frozen. It's faster, uses less memory, but may not match full fine-tuning quality. Full fine-tuning updates all parameters.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How much training data do I need?</div>
+        <div class="faq-answer">Quality matters more than quantity. 100-1000 high-quality examples can significantly improve a model's behavior. For domain adaptation, 1-10k examples typically show good results.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I fine-tune for commercial use?</div>
+        <div class="faq-answer">Most fine-tuning tools work with open-source models (Llama, Mistral, Qwen) that allow commercial use. Check each model's license - most Llama derivatives have reasonable commercial terms.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Start Fine-tuning Today</h2>
+      <p>Choose the right tool for your project. All tools are free and open source.</p>
+      <a href="https://github.com/unslothai/unsloth" target="_blank" rel="noopener" class="btn">Get Started with Unsloth →</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Data updated March 2026. Stars counted from GitHub.</p>
+      <p>Built by <a href="https://yan-labs.github.io/">yan-labs</a> | <a href="https://github.com/yan-labs/llm-fine-tuning-tools">Source</a></p>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "LLM Fine-tuning Tools Compared: Unsloth vs Axolotl vs LitGPT vs DeepSpeed (2026)",
+    "description": "Complete comparison of top LLM fine-tuning tools in 2026. Unsloth (30k), Axolotl (10k), LitGPT (8k), DeepSpeed (25k).",
+    "author": { "@type": "Organization", "name": "yan-labs" },
+    "datePublished": "2026-03-26",
+    "dateModified": "2026-03-26"
+  }
+  </script>
+</body>
+</html>
